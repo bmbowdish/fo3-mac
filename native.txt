@@ -1,0 +1,37 @@
+# Guest functions replaced by native C: "address name" per line (RT_NATIVE_OFF=all switches back to the originals).
+# The statically linked MSVC CRT math functions (Recomp-Framework win32/runtime/native32.c N_crt_*): their x87 paths
+# branch on flags returned across calls, which translated code doesn't keep (in Fallout: New Vegas, music fades went
+# wrong through log10). The CRT is not in the decompilation: found by matching FalloutNV.exe's copy of the same VS2005
+# SP1 CRT (tools/match_fnv.py), atan and asin told apart by their x87 code.
+00c00d40 N_crt_floor
+00c03f30 N_crt_ceil
+00c03310 N_crt_atan
+00c03350 N_crt_CIatan
+00c031c0 N_crt_asin
+00c03200 N_crt_CIasin
+00c042b0 N_crt_acos
+00c042f0 N_crt_CIacos
+00c04180 N_crt_sin
+00c041c0 N_crt_CIsin
+00c04050 N_crt_cos
+00c04090 N_crt_CIcos
+00c046a0 N_crt_tan
+00c046e0 N_crt_CItan
+00c04de0 N_crt_exp
+00c04e1c N_crt_CIexp
+00c04a20 N_crt_log
+00c04a60 N_crt_CIlog
+00c05790 N_crt_log10
+00c057d0 N_crt_CIlog10
+00c03940 N_crt_pow
+00c03980 N_crt_CIpow
+00bff9b4 N_crt_sqrt
+00bff9a0 N_crt_CIsqrt
+# BSTimer::Update (0x86c280): frame time from a precise clock, no 10 ms floor (game.c N_fo3_timer_update)
+0086c280 N_fo3_timer_update
+# Heap replacement: MemoryManager's entry points on the runtime's guest heap (game.c N_fo3_mem_*)
+0086b930 N_fo3_mem_alloc
+0086ba60 N_fo3_mem_free
+0086bae0 N_fo3_mem_realloc
+0086bb50 N_fo3_mem_realloc_dbg
+0086b8c0 N_fo3_mem_size

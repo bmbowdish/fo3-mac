@@ -1,0 +1,1 @@
+# Guest instructions replaced by C: "address C code" per line, using C.<register> names.

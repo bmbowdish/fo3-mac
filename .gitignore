@@ -1,0 +1,13 @@
+/local.mk
+/orig.exe
+/gen/
+/modgen/
+/build/
+/logs/
+/userdata/
+/.venv/
+/shots/
+*.o
+.DS_Store
+/msl/
+/hooks.all.txt

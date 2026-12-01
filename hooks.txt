@@ -1,0 +1,7 @@
+# Game fixes hooked into translated code: "address C code", run before the instruction at that address.
+# bhkWorld::SetDeltaTime (0x8d3c10, entry): Havok step size follows the frame time above 60 fps
+8d3c10 void fo3_havok_frame(CPU *); fo3_havok_frame(c);
+# Faster loading (fastload.c): the task thread's throttle sleeps 1 ms instead of 50 ([esp] is the Sleep argument).
+# In a hook inside a function the registers are the translated code's R_ variables (c->esp is only current at a
+# function's entry).
+aa4c3a int fo3_short_sleep_on(void); if (fo3_short_sleep_on() && rd32(R_esp) > 1) wr32(R_esp, 1);
