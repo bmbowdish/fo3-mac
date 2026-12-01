@@ -965,16 +965,32 @@ int fo3_launcher(void) {
 
             NSTabView *tabs = [NSTabView new];
             NSArray *tabViews = @[ settings, savesView, iniView ], *tabNames = @[ @"Settings", @"Saves", @"INI" ];
+            // Each tab's view sits in a container the tab view sizes, pinned to all its edges, so it follows the window
+            // (the tab view sizes only the view it holds, by its frame); the tab view is never smaller than the largest
+            // tab's contents
+            CGFloat minw = 580, minh = 0;
             for (NSUInteger i = 0; i < tabViews.count; i++) {
+                NSStackView *v = tabViews[i];
+                NSSize fit = v.fittingSize;
+                minw = MAX(minw, fit.width), minh = MAX(minh, fit.height);
+                NSView *box = [NSView new];
+                box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+                v.translatesAutoresizingMaskIntoConstraints = NO;
+                [box addSubview:v];
+                [NSLayoutConstraint activateConstraints:@[
+                    [v.leadingAnchor constraintEqualToAnchor:box.leadingAnchor],
+                    [v.trailingAnchor constraintEqualToAnchor:box.trailingAnchor],
+                    [v.topAnchor constraintEqualToAnchor:box.topAnchor],
+                    [v.bottomAnchor constraintEqualToAnchor:box.bottomAnchor],
+                ]];
                 NSTabViewItem *ti = [NSTabViewItem tabViewItemWithViewController:[NSViewController new]];
-                ti.viewController.view = tabViews[i];
+                ti.viewController.view = box;
                 ti.label = tabNames[i];
                 [tabs addTabViewItem:ti];
             }
             tabs.translatesAutoresizingMaskIntoConstraints = NO;
-            [tabs.widthAnchor constraintGreaterThanOrEqualToConstant:580].active = YES;
-            for (NSView *v in tabViews)   // each tab's view follows the tab view's size
-                v.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+            [tabs.widthAnchor constraintGreaterThanOrEqualToConstant:minw + 20].active = YES;
+            [tabs.heightAnchor constraintGreaterThanOrEqualToConstant:minh + 40].active = YES;   // with the tab strip
 
             NSStackView *stack = [NSStackView stackViewWithViews:@[ title, tabs, buttons ]];
             stack.orientation = NSUserInterfaceLayoutOrientationVertical;
