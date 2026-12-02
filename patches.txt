@@ -1,5 +1,8 @@
 # Guest instructions replaced by C: "address C code" per line, using C.<register> names.
-# The main and pause menus' LIVE entry (Games for Windows Live, sGFWLive; callback 0x679800), made where the menus'
-# entries are listed (0x681fdf): its flags (bit 0 the pause menu, bit 1 the main menu, bit 2 the second list) were
-# ebx; 0 shows it in neither. GFWL does not exist any more and GOG's xlive.dll only answers offline.
+# The main and pause menus' LIVE and DOWNLOADS entries (Games for Windows Live and its content marketplace), made
+# where the menus' entries are listed: their flags (bit 0 the pause menu, bit 1 the main menu, bit 2 the second list)
+# are set to 0, which shows them in neither. GFWL does not exist any more and GOG's xlive.dll only answers offline.
+# LIVE (sGFWLive, callback 0x679800): flags were ebx
 681ff5 wr32(C.eax + 0xcu, 0);
+# DOWNLOADS (sDownloads, callback 0x67f830; the menu keeps its tile, null when not shown, as in the pause menu): ebp
+682037 wr32(C.eax + 0xcu, 0);
