@@ -286,11 +286,13 @@ void N_fo3_timer_update(CPU *c) {
             }
         double d = last && *last ? now - *last : (scale_time - last_ms) * 0.001;
         wr8(t + 0x19, scale_time == last_ms);
-        if (d < 0.002) {   // over 500 fps: wait out the rest
+        if (d < 0.002) {   // over 500 fps: wait out the rest, and count the time that really passed (a sleep runs
+                           // over: counting 2 ms lost the excess, 2% of game time at the main menu)
             usleep((useconds_t)((0.002 - d) * 1e6));
             clock_gettime(CLOCK_MONOTONIC, &ts);
+            double was = now;
             now = ts.tv_sec + ts.tv_nsec / 1e9;
-            d = 0.002;
+            d += now - was;
         }
         if (d > 0.166) d = 0.166;
         if (last) *last = now;
