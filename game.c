@@ -316,6 +316,19 @@ int rt_game_view_proj(float m[16]) {
     return m[15] != 0.0f || m[12] != 0.0f || m[13] != 0.0f || m[14] != 0.0f;
 }
 
+// The size the game renders its 3D scene at (Recomp-Framework d3d9_metal.cpp, rt_game_scene_size), asked when the
+// device is made or reset: the game's resolution, iSize W and iSize H in [Display] (INISettings at 0x106f900 and
+// 0x106f6b4, made at 0xc8c550 and 0xc8c570; the value at +4). Fullscreen on a display of another shape the back buffer
+// takes the display's shape and the scene is letterboxed inside it; render scale then scales the scene's targets too
+// (the runtime ignores a size that is the back buffer's).
+#define FO3_ISIZE_W 0x0106f900
+#define FO3_ISIZE_H 0x0106f6b4
+int rt_game_scene_size(uint32_t *w, uint32_t *h) {
+    *w = rd32(FO3_ISIZE_W + 4);
+    *h = rd32(FO3_ISIZE_H + 4);
+    return *w && *h;
+}
+
 // Heap replacement, as New Vegas Heap Replacer does on Windows (Fallout 3's MemoryManager is the same design): the
 // game's MemoryManager (fixed-size pools and heaps
 // reserved at startup, one lock, out-of-memory crashes when a pool fills) is bypassed for the runtime's guest heap
