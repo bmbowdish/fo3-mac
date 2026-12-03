@@ -18,7 +18,7 @@ This repository holds the port itself. The rest are git submodules, each with it
 | Folder | Repository | License | What it is |
 |---|---|---|---|
 | (this one) | fo3-mac | GPL-3.0-or-later | The game's settings for the runtime, the settings window, game fixes, the build |
-| `framework/` | [Recomp-Framework](https://github.com/bmbowdish/Recomp-Framework), branch `fo3` | MIT | The static recompiler and the runtime |
+| `framework/` | [Recomp-Framework](https://github.com/bmbowdish/Recomp-Framework), branch `main` | MIT | The static recompiler and the runtime |
 | `decomp/` | [f3_decomp](https://github.com/momusdigital/f3_decomp) | CC0 1.0 | The decompilation: the source of the function list (optional) |
 
 ## What you need

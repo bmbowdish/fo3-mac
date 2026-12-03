@@ -1,7 +1,7 @@
 [submodule "framework"]
 	path = framework
 	url = https://github.com/bmbowdish/Recomp-Framework.git
-	branch = fo3
+	branch = main
 [submodule "decomp"]
 	path = decomp
 	url = https://github.com/momusdigital/f3_decomp.git

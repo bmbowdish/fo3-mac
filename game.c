@@ -440,6 +440,15 @@ int main(int argc, char **argv) {
     rt_game.docs_dir = "C:\\Users\\Player\\Documents";   // My Games\Fallout3: Fallout.ini, saves
     rt_game.image = "orig.exe";
     rt_game.steam_app_id = 0;   // GOG build: no Steam
+    // the framework's win32 behaviours that are opt-in (framework/win32/runtime/rt32.h): this port was made and tested
+    // with every one of them on (as the New Vegas port takes them), so it takes them all
+    rt_game.features = RT_F_THREAD_MSGQ | RT_F_KEEP_CAPTURE | RT_F_MOUSE_GRAB | RT_F_MOUSE_PIXEL_DELTAS |
+                       RT_F_WHEEL_NOTCHES | RT_F_NO_DEACTIVATE | RT_F_BRING_FORWARD | RT_F_NO_APP_NAP | RT_F_METAL_HUD |
+                       RT_F_SRGB_LAYER | RT_F_METALFX_PRESENT | RT_F_METAL_2_FRAMES | RT_F_METAL_PIPELINE_ARCHIVE |
+                       RT_F_METAL_STATE_CACHE | RT_F_DXVK_DRAWABLE_SIZE | RT_F_PP_FULL | RT_F_COM_DSOUND_DSHOW |
+                       RT_F_STEAM_AUTH_TICKET | RT_F_NETWORK | RT_F_CXX_EH | RT_F_WM_CHAR | RT_F_GUEST_MIMALLOC |
+                       RT_F_CHDIR_GAME_DIR | RT_F_GUARD_FILE_MODIFY | RT_F_PATH_ABOVE_WINDIR | RT_F_SYSTEM_DLL_HANDLES |
+                       RT_F_STRICT_RESERVE | RT_F_INI_UNQUOTE | RT_F_THREAD_QOS;
     pick_data_dir();
     rt_log("[fo3] settings and saves: %s", rt_data_dir);
     find_game_dir();
